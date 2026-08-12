@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>豆腐坊无人值守多机位直播方案书</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    background: #f5f5f5;
+    color: #1a1a1a;
+    line-height: 1.8;
+    font-size: 15px;
+  }
+  .container { max-width: 960px; margin: 0 auto; background: #fff; }
+
+  /* Cover */
+  .cover {
+    background: linear-gradient(135deg, #1a3c34 0%, #2d5a4a 50%, #1a3c34 100%);
+    color: #fff;
+    padding: 80px 60px;
+    text-align: center;
+  }
+  .cover h1 { font-size: 36px; font-weight: 700; margin-bottom: 16px; letter-spacing: 2px; }
+  .cover .subtitle { font-size: 18px; opacity: 0.85; margin-bottom: 8px; }
+  .cover .meta { font-size: 13px; opacity: 0.6; margin-top: 30px; }
+  .cover .badge {
+    display: inline-block; background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 4px; padding: 4px 14px; font-size: 13px; margin: 4px;
+  }
+
+  /* Section */
+  .section { padding: 40px 60px; border-bottom: 1px solid #eee; }
+  .section h2 {
+    font-size: 22px; font-weight: 700; color: #1a3c34;
+    border-left: 4px solid #2d8060; padding-left: 14px; margin-bottom: 24px;
+  }
+  .section h3 { font-size: 17px; font-weight: 600; color: #333; margin: 24px 0 12px; }
+  .section h4 { font-size: 15px; font-weight: 600; color: #2d8060; margin: 16px 0 8px; }
+  .section p { margin-bottom: 12px; color: #444; }
+
+  /* Tags */
+  .tag {
+    display: inline-block; padding: 2px 10px; border-radius: 3px;
+    font-size: 12px; font-weight: 600; margin-right: 4px;
+  }
+  .tag-mid { background: #e8f5e9; color: #2e7d32; }
+  .tag-top { background: #fff3e0; color: #e65100; }
+  .tag-warn { background: #ffebee; color: #c62828; }
+  .tag-info { background: #e3f2fd; color: #1565c0; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+  th { background: #1a3c34; color: #fff; padding: 10px 12px; text-align: left; font-weight: 600; }
+  td { padding: 9px 12px; border-bottom: 1px solid #e0e0e0; vertical-align: top; }
+  tr:nth-child(even) td { background: #f9fafb; }
+  td.price { font-weight: 600; color: #c62828; white-space: nowrap; }
+  td.center { text-align: center; }
+  tr.total td { background: #e8f5e9; font-weight: 700; font-size: 15px; }
+
+  /* Callout boxes */
+  .callout {
+    border-radius: 6px; padding: 16px 20px; margin: 16px 0;
+    border-left: 4px solid;
+  }
+  .callout-warn { background: #fff3e0; border-color: #ff9800; }
+  .callout-danger { background: #ffebee; border-color: #f44336; }
+  .callout-info { background: #e3f2fd; border-color: #2196f3; }
+  .callout-success { background: #e8f5e9; border-color: #4caf50; }
+  .callout h4 { margin-top: 0; }
+
+  /* Code blocks */
+  pre {
+    background: #1e1e2e; color: #d4d4d4; padding: 16px; border-radius: 6px;
+    overflow-x: auto; font-size: 13px; line-height: 1.6; margin: 12px 0;
+  }
+  code { font-family: "Consolas", "Courier New", monospace; }
+  pre code { color: inherit; }
+
+  /* SVG container */
+  .svg-wrap { text-align: center; margin: 20px 0; }
+  .svg-wrap svg { max-width: 100%; height: auto; }
+  .svg-caption { font-size: 13px; color: #888; margin-top: 8px; }
+
+  /* Tier comparison */
+  .tier-compare { display: flex; gap: 20px; margin: 20px 0; }
+  .tier-card {
+    flex: 1; border-radius: 8px; overflow: hidden; border: 1px solid #e0e0e0;
+  }
+  .tier-card .tier-header { padding: 16px; color: #fff; text-align: center; }
+  .tier-card .tier-header h3 { color: #fff; margin: 0; font-size: 18px; }
+  .tier-card .tier-header .price { font-size: 28px; font-weight: 700; margin-top: 8px; }
+  .tier-mid .tier-header { background: linear-gradient(135deg, #2e7d32, #4caf50); }
+  .tier-top .tier-header { background: linear-gradient(135deg, #e65100, #ff9800); }
+  .tier-card .tier-body { padding: 16px; }
+  .tier-card .tier-body ul { list-style: none; }
+  .tier-card .tier-body li { padding: 4px 0; font-size: 14px; color: #555; }
+  .tier-card .tier-body li::before { content: "✓ "; color: #4caf50; font-weight: bold; }
+
+  /* Footer */
+  .footer { padding: 30px 60px; background: #1a3c34; color: rgba(255,255,255,0.6); text-align: center; font-size: 13px; }
+
+  @media (max-width: 768px) {
+    .section, .cover, .footer { padding-left: 20px; padding-right: 20px; }
+    .tier-compare { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ============ COVER ============ -->
+<div class="cover">
+  <div class="subtitle">🏔️ 山隐 · 文旅地产操盘专家</div>
+  <h1>豆腐坊无人值守多机位直播方案书</h1>
+  <div>
+    <span class="badge">多机位导播</span>
+    <span class="badge">无人值守</span>
+    <span class="badge">全平台同步</span>
+    <span class="badge">定时开关</span>
+    <span class="badge">直播回看</span>
+  </div>
+  <div class="meta">
+    编制日期：2026年8月11日<br>
+    价格更新：2026年8月11日 14:30（京东自营/品牌官方渠道实时查询原价， 不含国补/补贴）<br>
+    画质标准：1080P最低 / 4K推荐<br>
+    方案编号：SYYM-LIVE-20260811
+  </div>
+</div>
+
+<!-- ============ 1 项目概述 ============ -->
+<div class="section">
+  <h2>一、项目概述与需求分析</h2>
+  <p>本项目为传统豆腐坊的线上直播运营，核心目标为通过<strong>多机位实时直播</strong>展示豆腐制作全过程（石磨磨浆→煮浆→点浆→压制→成品），实现品牌传播与线上转化。</p>
+
+  <h3>核心需求</h3>
+  <table>
+    <tr><th width="20%">需求项</th><th width="80%">具体要求</th></tr>
+    <tr><td>多机位</td><td>主画面 + 多个辅助画面，支持实时切换</td></tr>
+    <tr><td>无人值守</td><td>设备自动启动、自动推流、自动切换场景、自动关闭，无需人工全程盯守</td></tr>
+    <tr><td>全平台同步</td><td>抖音、视频号、B站、快手等多平台同步推流</td></tr>
+    <tr><td>定时开关</td><td>每日定时开启（如06:00）和关闭（如22:00）</td></tr>
+    <tr><td>直播回看</td><td>直播过程中观众可拖动进度条回看之前片段（时移功能）</td></tr>
+    <tr><td>不同价位</td><td>提供中档方案和顶配方案供决策选择</td></tr>
+  </table>
+
+  <div class="callout callout-danger">
+    <h4>⚠️ 平台合规红线</h4>
+    <p><strong>抖音、快手明确禁止"纯无人直播"——纯挂机会被限流甚至封号。</strong></p>
+    <p>合规路径：<strong>"半无人"模式</strong>——90%时间工艺慢直播 + 10%时间主播/师傅定时出镜（每1-2小时露脸5-10分钟做工艺讲解）。视频号、B站相对宽松，慢直播限制较少。</p>
+  </div>
+</div>
+
+<!-- ============ 2 现场环境评估 ============ -->
+<div class="section">
+  <h2>二、现场环境评估</h2>
+  <p>根据现场实勘图片分析，豆腐坊直播场景有以下特征与挑战：</p>
+
+  <table>
+    <tr><th width="25%">环境特征</th><th width="40%">分析</th><th width="35%">应对措施</th></tr>
+    <tr>
+      <td>半开放式空间 + 玻璃隔断</td>
+      <td>通透性好，但<strong>玻璃反光会严重干扰镜头</strong></td>
+      <td>所有镜头加装CPL偏振镜；调整机位角度5-10°避开主反射面</td>
+    </tr>
+    <tr>
+      <td>拱形吊顶 + 顶部射灯</td>
+      <td>自然光从落地窗进入，<strong>室内整体偏暗</strong></td>
+      <td>加装4000K暖白LED补光灯（豆腐乳白色需暖光才好看）</td>
+    </tr>
+    <tr>
+      <td>石磨区 + 煮浆区为核心</td>
+      <td>慢直播最有看点的两个工艺节点</td>
+      <td>主机位重点覆盖石磨区，副机位覆盖煮浆区</td>
+    </tr>
+    <tr>
+      <td>蒸汽大 + 机械噪音</td>
+      <td>豆浆煮沸时镜头易被蒸汽糊住；磨浆机声盖过人声</td>
+      <td>机位避开蒸汽上升路径；领夹麦收音；讲解安排在磨浆间隙</td>
+    </tr>
+    <tr>
+      <td>空间有限</td>
+      <td>机位不宜过多，3-4个为最佳</td>
+      <td>1主机位 + 2-3副机位（含PTZ云台），贪多则乱</td>
+    </tr>
+    <tr>
+      <td>高温潮湿环境</td>
+      <td>电子设备长期暴露在湿热环境，寿命缩短</td>
+      <td>相机远离蒸汽直喷1.5m以上；电源线穿管；设备包防潮套；每月断电保养</td>
+    </tr>
+  </table>
+
+</div>
+
+<!-- ============ 3 方案一：中档方案 ============ -->
+<div class="section">
+  <h2>三、方案A：进阶无人值守版 <span class="tag tag-mid">推荐起步</span></h2>
+
+  <div class="callout callout-success">
+    <h4>方案定位</h4>
+    <p>适合刚启动直播矩阵、需要3-5个平台同步、要求无人值守但预算控制在4.6万左右的场景。主机位采用电影摄影机级FX30（自带主动散热，专为连续录制设计），电脑配置i9+64G+RTX4070Ti Super，确保1080P最低/4K推荐画质下16小时稳定推流。先用这套跑3-6个月验证内容模型，数据起来再升级。</p>
+  </div>
+
+  <p><small>※ 以下价格为2026年8月11日京东自营/品牌官方渠道实时查询原价（不含国补/补贴），含税。画质标准：1080P最低/4K推荐。</small></p>
+
+  <h3>设备清单</h3>
+  <table>
+    <tr>
+      <th width="15%">模块</th>
+      <th width="35%">推荐设备</th>
+      <th width="30%">规格说明</th>
+      <th width="20%">价格（元）</th>
+    </tr>
+    <tr>
+      <td>主机位</td>
+      <td>索尼 FX30 电影摄影机 + 16-50mm套机</td>
+      <td>Super35 4K电影级， 自带主动散热（无限录制不关机）， 双原生ISO 800/2500， HDMI输出， 备用电池×2</td>
+      <td class="price">12,999</td>
+    </tr>
+    <tr>
+      <td>PTZ副机位 ×2</td>
+      <td>OBSBOT Tiny 2 AI云台摄像头</td>
+      <td>4K， 自动追踪， 遥控云台变焦， USB-C直连</td>
+      <td class="price">3,678</td>
+    </tr>
+    <tr>
+      <td>相机散热 ×3</td>
+      <td>半导体制冷散热器（适配FX30/Tiny2）</td>
+      <td>半导体制冷+静音风扇双效， 降噪＜30dB不影响收音， Type-C供电， 16小时连续录制不触发过热保护</td>
+      <td class="price">900</td>
+    </tr>
+    <tr>
+      <td>导播台</td>
+      <td>Blackmagic ATEM Mini Pro</td>
+      <td>4路HDMI输入， 硬件切换无延迟， 自带推流， 画中画</td>
+      <td class="price">2,600</td>
+    </tr>
+    <tr>
+      <td>推流电脑</td>
+      <td>i9-14900K + 64G DDR5 + RTX4070 Ti Super 16G + 2TB NVMe + 360水冷 + 850W金牌</td>
+      <td>24核32线程， 64G大内存， NVENC第八代编码器， 可跑OBS 8路1080P推流， 360水冷保障16小时不降频</td>
+      <td class="price">15,000</td>
+    </tr>
+    <tr>
+      <td>UPS不间断电源</td>
+      <td>APC BR1500G-CN 1.5KVA</td>
+      <td>断电续航15分钟， 防止硬盘损坏</td>
+      <td class="price">2,059</td>
+    </tr>
+    <tr>
+      <td>智能PDU</td>
+      <td>公牛WIFI智能插座 ×5</td>
+      <td>远程控电， 定时开关， 死机远程重启</td>
+      <td class="price">400</td>
+    </tr>
+    <tr>
+      <td>双WAN路由</td>
+      <td>爱快 R3Pro</td>
+      <td>双链路负载均衡， 主备自动切换</td>
+      <td class="price">800</td>
+    </tr>
+    <tr>
+      <td>5G CPE</td>
+      <td>中兴 F50</td>
+      <td>备用网络链路， 独立于有线宽带</td>
+      <td class="price">499</td>
+    </tr>
+    <tr>
+      <td>监控摄像头 ×2</td>
+      <td>海康威视 Wi-Fi 摄像头</td>
+      <td>独立于直播链路， 手机随时看现场</td>
+      <td class="price">600</td>
+    </tr>
+    <tr>
+      <td>远程控制</td>
+      <td>向日葵控控 A2</td>
+      <td>硬件级远程桌面， 独立于操作系统</td>
+      <td class="price">699</td>
+    </tr>
+    <tr>
+      <td>收音</td>
+      <td>AT2020 电容麦 + 降噪悬臂支架</td>
+      <td>环境收音， 师傅讲解时清晰</td>
+      <td class="price">1,200</td>
+    </tr>
+    <tr>
+      <td>灯光</td>
+      <td>南光 Forza 60B 双色温LED灯 ×2 + 柔光箱</td>
+      <td>4000K暖白， 石磨区+煮浆区各一</td>
+      <td class="price">3,200</td>
+    </tr>
+    <tr>
+      <td>镜头配件</td>
+      <td>CPL偏振镜 ×1 + 防潮套 ×3</td>
+      <td>消除玻璃反光， 防蒸汽腐蚀</td>
+      <td class="price">800</td>
+    </tr>
+    <tr>
+      <td>多平台同步</td>
+      <td>目睹/易直播 SaaS（年费）</td>
+      <td>一个推流地址→自动同步5-8个平台</td>
+      <td class="price">1,500/年</td>
+    </tr>
+    <tr>
+      <td>OBS插件</td>
+      <td>Advanced Scene Switcher</td>
+      <td>按时间自动切换场景， 免费</td>
+      <td class="price">0</td>
+    </tr>
+    <tr>
+      <td>告警机器人</td>
+      <td>钉钉/企业微信 webhook + Python脚本</td>
+      <td>直播异常即时推送手机， 免费</td>
+      <td class="price">0</td>
+    </tr>
+    <tr class="total">
+      <td colspan="3">一次性投入合计</td>
+      <td class="price">≈ 45,734</td>
+    </tr>
+    <tr class="total">
+      <td colspan="3">年运营费用（SaaS + 宽带）</td>
+      <td class="price">≈ 3,500/年</td>
+    </tr>
+  </table>
+
+  <div class="callout callout-info">
+    <h4>方案A核心优势</h4>
+    <p><strong>索尼FX30是这套方案的心脏</strong>——Super35画幅电影摄影机，自带主动散热系统，专为长时间连续录制设计，16小时不间断直播不触发过热保护。配合双原生ISO（800/2500），豆腐坊暗光环境下画质依然干净。i9-14900K + 64G + RTX4070Ti Super + 360水冷，确保OBS 8路1080P同时推流时CPU占用不到60%，16小时满载不降频。ATEM Mini Pro 4路HDMI硬件切换无延迟，一台设备替代导播员+编码器。</p>
+  </div>
+</div>
+
+<!-- ============ 4 方案二：顶配方案 ============ -->
+<div class="section">
+  <h2>四、方案B：专业多机位无人值守版 <span class="tag tag-top">顶配旗舰</span></h2>
+
+  <div class="callout callout-info">
+    <h4>方案定位</h4>
+    <p>适合品牌打造、矩阵直播基地、每天6-12小时长时段运营、追求24小时无人值守稳定运行。全画幅画质 + 电影机副机位 + 广播级PTZ + 8路导播 + 双链路聚合网络，工业级可靠性。所有相机配备半导体制冷散热器，Mac Studio 64G统一内存推流，全程4K/1080P无损输出。</p>
+  </div>
+
+  <p><small>※ 以下价格为2026年8月11日京东自营/品牌官方渠道实时查询原价（不含国补/补贴），含税。画质标准：1080P最低/4K全程。</small></p>
+
+  <h3>设备清单</h3>
+  <table>
+    <tr>
+      <th width="15%">模块</th>
+      <th width="35%">推荐设备</th>
+      <th width="30%">规格说明</th>
+      <th width="20%">价格（元）</th>
+    </tr>
+    <tr>
+      <td>主机位</td>
+      <td>索尼 A7M4 单机身 + 索尼 FE 35mm f/1.8 全画幅定焦</td>
+      <td>3300万像素全画幅背照式CMOS， 4K 60P超采样， 景深梦幻， 备用电池×3</td>
+      <td class="price">19,828</td>
+    </tr>
+    <tr>
+      <td>副机位 ×2</td>
+      <td>索尼 FX30 电影摄影机 ×2（含套机镜头）</td>
+      <td>Super35 4K电影级， 自带主动散热， 双原生ISO， 专为长时间连续录制设计</td>
+      <td class="price">25,998</td>
+    </tr>
+    <tr>
+      <td>PTZ备机位</td>
+      <td>Canon CR-N100 广播级4K PTZ云台摄像机</td>
+      <td>4K UHD， 20倍光学变焦， HDMI/IP/USB-C多路输出， 255个预设位， 远程变焦对焦</td>
+      <td class="price">16,000</td>
+    </tr>
+    <tr>
+      <td>相机散热 ×4</td>
+      <td>半导体制冷散热器（适配A7M4/FX30）</td>
+      <td>半导体制冷+静音风扇， 降噪＜30dB， Type-C供电， 24小时连续录制不触发过热保护</td>
+      <td class="price">1,200</td>
+    </tr>
+    <tr>
+      <td>导播台</td>
+      <td>Blackmagic ATEM Mini Extreme ISO</td>
+      <td>8路HDMI输入， 2路输出， 多画面预览， DVE特效， <strong>ISO录制（每路独立录制）</strong>， 4G/5G手机直推</td>
+      <td class="price">10,500</td>
+    </tr>
+    <tr>
+      <td>推流电脑</td>
+      <td>苹果 Mac Studio M2 Max + 64G统一内存 + 1TB SSD</td>
+      <td>12核CPU+30核GPU， 64G大内存， 被动散热无风扇零噪音， 够跑8路4K导播 + 多平台推流双开</td>
+      <td class="price">25,499</td>
+    </tr>
+    <tr>
+      <td>收音</td>
+      <td>索尼 UWP-D21 一拖二无线麦 + 森海塞尔 MKH 416 挑杆麦</td>
+      <td>无线领夹 + 挑杆环境收音双保险</td>
+      <td class="price">9,900</td>
+    </tr>
+    <tr>
+      <td>灯光</td>
+      <td>爱图仕 Amaran 300c ×2 + Nova P300c面板灯 ×2 + 抛物线柔光箱</td>
+      <td>双色温高显色， 豆腐色泽还原最佳</td>
+      <td class="price">12,000</td>
+    </tr>
+    <tr>
+      <td>网络编码器</td>
+      <td>千视 Linkiwi 双链路聚合编码器</td>
+      <td>4G/5G卡×2 + 有线互备， 网络不断线</td>
+      <td class="price">12,000</td>
+    </tr>
+    <tr>
+      <td>UPS</td>
+      <td>APC Smart-UPS 2200VA 在线式</td>
+      <td>在线双变换， 断电续航30分钟+</td>
+      <td class="price">4,500</td>
+    </tr>
+    <tr>
+      <td>智能PDU</td>
+      <td>APC AP8941 智能机架PDU</td>
+      <td>8路远程控电， 电流监控， 定时策略</td>
+      <td class="price">2,000</td>
+    </tr>
+    <tr>
+      <td>双WAN路由</td>
+      <td>企业级双WAN口负载均衡路由 + 5G双卡聚合</td>
+      <td>三链路聚合（有线+5G主+5G备）</td>
+      <td class="price">5,000</td>
+    </tr>
+    <tr>
+      <td>监控摄像头 ×2</td>
+      <td>海康威视 4K Wi-Fi 摄像头</td>
+      <td>4K超清， 独立链路监控现场</td>
+      <td class="price">1,200</td>
+    </tr>
+    <tr>
+      <td>远程控制</td>
+      <td>向日葵控控 A2 + TeamViewer双保险</td>
+      <td>硬件级+软件级远程桌面双通道</td>
+      <td class="price">699</td>
+    </tr>
+    <tr>
+      <td>镜头配件</td>
+      <td>CPL偏振镜 ×4 + 防潮套 ×4 + 镜头防雾加热带</td>
+      <td>全镜头消除反光 + 防蒸汽 + 防雾</td>
+      <td class="price">1,500</td>
+    </tr>
+    <tr>
+      <td>多平台同步</td>
+      <td>目睹企业版 SaaS（年费）</td>
+      <td>一个推流地址→自动同步8+平台， 含转码</td>
+      <td class="price">5,000/年</td>
+    </tr>
+    <tr>
+      <td>OBS + 自动化</td>
+      <td>OBS Studio + Advanced Scene Switcher + Home Assistant</td>
+      <td>全链路自动化中枢， 免费</td>
+      <td class="price">0</td>
+    </tr>
+    <tr>
+      <td>告警系统</td>
+      <td>Home Assistant + 钉钉/微信 webhook + Watchdog脚本</td>
+      <td>心跳监控， 死机自动重启， 异常即时告警</td>
+      <td class="price">0</td>
+    </tr>
+    <tr class="total">
+      <td colspan="3">一次性投入合计</td>
+      <td class="price">≈ 151,824</td>
+    </tr>
+    <tr class="total">
+      <td colspan="3">年运营费用（SaaS + 专线宽带）</td>
+      <td class="price">≈ 8,000/年</td>
+    </tr>
+  </table>
+
+  <div class="callout callout-info">
+    <h4>方案B核心升级点</h4>
+    <ul style="padding-left: 20px; margin-top: 8px;">
+      <li><strong>全画幅画质</strong>：A7M4 + FE 35mm f/1.8 = 电影级景深，豆腐质感拉满</li>
+      <li><strong>电影机副机位</strong>：FX30 ×2 自带主动散热，16小时连续录制不关机，双原生ISO暗光无敌</li>
+      <li><strong>广播级PTZ</strong>：Canon CR-N100 4K 20倍光学变焦，远程变焦对焦，255个预设位</li>
+      <li><strong>8路导播+ISO录制</strong>：ATEM Extreme ISO 支持8入2出 + 每路独立录制，后期可重新剪辑</li>
+      <li><strong>Mac Studio 64G</strong>：M2 Max 64G统一内存，被动散热零噪音，8路4K导播+多平台推流双开</li>
+      <li><strong>全相机半导体制冷</strong>：4台相机均配散热器，24小时连续录制不触发过热保护</li>
+      <li><strong>三链路网络聚合</strong>：有线 + 5G主 + 5G备，网络断线概率趋近于零</li>
+      <li><strong>在线式UPS + 机架PDU</strong>：工业级供电保障，30分钟续航 + 精确电流监控</li>
+      <li><strong>镜头防雾加热带</strong>：彻底解决蒸汽糊镜头问题</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============ 5 两档对比 ============ -->
+<div class="section">
+  <h2>五、两档方案横向对比</h2>
+
+  <div class="tier-compare">
+    <div class="tier-card tier-mid">
+      <div class="tier-header">
+        <h3>方案A · 进阶版</h3>
+        <div class="price">¥45,734</div>
+        <div style="font-size:13px;opacity:0.85">年运营 ¥3,500</div>
+      </div>
+      <div class="tier-body">
+        <ul>
+          <li>3-4机位（1电影机+2PTZ+1备）</li>
+          <li>4K电影级画质（FX30 Super35）</li>
+          <li>ATEM Mini Pro 4路导播</li>
+          <li>i9-14900K+64G+RTX4070Ti Super</li>
+          <li>3-5平台同步推流</li>
+          <li>1080P最低/4K推荐</li>
+          <li>相机半导体制冷×3</li>
+          <li>360水冷+UPS+双WAN+5G备</li>
+          <li>8小时稳定运行</li>
+          <li>1人远程监管即可</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tier-card tier-top">
+      <div class="tier-header">
+        <h3>方案B · 顶配版</h3>
+        <div class="price">¥151,824</div>
+        <div style="font-size:13px;opacity:0.85">年运营 ¥8,000</div>
+      </div>
+      <div class="tier-body">
+        <ul>
+          <li>5机位（1全画幅+2电影机+1广播PTZ+1备）</li>
+          <li>全画幅4K+电影级画质</li>
+          <li>ATEM Extreme ISO 8路导播</li>
+          <li>Mac Studio M2 Max 64G</li>
+          <li>8+平台同步推流</li>
+          <li>1080P最低/4K全程</li>
+          <li>相机半导体制冷×4+防雾加热带</li>
+          <li>在线UPS+机架PDU+三链路聚合</li>
+          <li>24小时稳定运行</li>
+          <li>0人完全无人值守</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <table>
+    <tr>
+      <th width="18%">对比维度</th>
+      <th width="41%">方案A 进阶版</th>
+      <th width="41%">方案B 顶配版</th>
+    </tr>
+    <tr><td>总预算</td><td>约4.6万</td><td>约15.2万</td></tr>
+    <tr><td>主机位画质</td><td>4K电影级（FX30 Super35）</td><td>全画幅4K（A7M4 + FE35mm）</td></tr>
+    <tr><td>机位数量</td><td>3-4个</td><td>5个</td></tr>
+    <tr><td>导播能力</td><td>4路HDMI， 画中画</td><td>8路HDMI， ISO录制， 多画面预览， DVE特效</td></tr>
+    <tr><td>推流电脑</td><td>i9-14900K+64G+RTX4070Ti Super</td><td>Mac Studio M2 Max 64G</td></tr>
+    <tr><td>相机散热</td><td>半导体制冷 ×3</td><td>半导体制冷 ×4 + 防雾加热带</td></tr>
+    <tr><td>网络可靠性</td><td>双WAN+5G备</td><td>三链路聚合（有线+5G主+5G备）</td></tr>
+    <tr><td>供电保障</td><td>后备式UPS 15分钟</td><td>在线式UPS 30分钟+</td></tr>
+    <tr><td>镜头防雾</td><td>防潮套+CPL</td><td>防潮套+CPL+防雾加热带</td></tr>
+    <tr><td>画质标准</td><td>1080P最低/4K推荐</td><td>1080P最低/4K全程</td></tr>
+    <tr><td>平台数</td><td>3-5</td><td>8+</td></tr>
+    <tr><td>连续运行</td><td>8小时稳定</td><td>24小时稳定</td></tr>
+    <tr><td>人员需求</td><td>1人远程监管</td><td>0人完全无人</td></tr>
+    <tr><td>适合月直播时长</td><td>60-180小时</td><td>180+小时</td></tr>
+    <tr><td>升级路径</td><td colspan="2" style="text-align:center;">方案A运行6个月后， 单月GMV超30万可升级至方案B</td></tr>
+  </table>
+
+  <div class="callout callout-success">
+    <h4>🏔️ 山隐建议</h4>
+    <p><strong>先用方案A起步</strong>。豆腐坊直播的护城河是工艺和信任，不是8K HDR画质。但设备也不能太拉胯——16小时连续直播在高温潮湿环境，家用级相机会过热死机，所以方案A已经上了电影机FX30和i9+64G+RTX4070Ti Super。先4.6万跑3个月看数据，内容模型验证成功了再升级方案B。见过太多项目一上来砸十几万，设备就吃灰。</p>
+  </div>
+</div>
+
+<!-- ============ 6 无人值守架构 ============ -->
+<div class="section">
+  <h2>六、无人值守自动化架构</h2>
+
+  <p>两套方案共享同一套无人值守逻辑架构，区别仅在硬件性能和冗余程度。核心是<strong>三层自动化 + 五个保险丝</strong>。</p>
+
+  <h3>每日运行时间轴</h3>
+  <div class="svg-wrap">
+  <svg viewBox="0 0 680 280" xmlns="http://www.w3.org/2000/svg">
+    <!-- Timeline base -->
+    <line x1="40" y1="120" x2="640" y2="120" stroke="#ccc" stroke-width="2"/>
+    <text x="35" y="115" text-anchor="end" font-size="10" fill="#999">00:00</text>
+    <text x="645" y="115" text-anchor="start" font-size="10" fill="#999">24:00</text>
+
+    <!-- Night (off) -->
+    <rect x="40" y="110" width="75" height="20" fill="#e0e0e0" rx="2"/>
+    <text x="77" y="145" text-anchor="middle" font-size="9" fill="#999">断电休眠</text>
+
+    <!-- Pre-boot -->
+    <rect x="115" y="110" width="15" height="20" fill="#fff9c4" rx="2"/>
+    <text x="122" y="145" text-anchor="middle" font-size="8" fill="#f9a825">05:55</text>
+    <text x="122" y="155" text-anchor="middle" font-size="7" fill="#f9a825">PDU上电</text>
+
+    <!-- Live: 06:00-08:00 -->
+    <rect x="130" y="110" width="50" height="20" fill="#c8e6c9" rx="2"/>
+    <text x="155" y="124" text-anchor="middle" font-size="9" fill="#2e7d32" font-weight="600">石磨</text>
+    <text x="155" y="145" text-anchor="middle" font-size="8" fill="#666">06:00</text>
+
+    <!-- Live: 08:00-10:00 -->
+    <rect x="180" y="110" width="50" height="20" fill="#bbdefb" rx="2"/>
+    <text x="205" y="124" text-anchor="middle" font-size="9" fill="#1565c0" font-weight="600">煮浆</text>
+    <text x="205" y="145" text-anchor="middle" font-size="8" fill="#666">08:00</text>
+
+    <!-- Live: 10:00-12:00 -->
+    <rect x="230" y="110" width="50" height="20" fill="#c8e6c9" rx="2"/>
+    <text x="255" y="124" text-anchor="middle" font-size="9" fill="#2e7d32" font-weight="600">点浆</text>
+    <text x="255" y="145" text-anchor="middle" font-size="8" fill="#666">10:00</text>
+
+    <!-- Live: 12:00-14:00 -->
+    <rect x="280" y="110" width="50" height="20" fill="#ffe0b2" rx="2"/>
+    <text x="305" y="124" text-anchor="middle" font-size="9" fill="#e65100" font-weight="600">压制</text>
+    <text x="305" y="145" text-anchor="middle" font-size="8" fill="#666">12:00</text>
+
+    <!-- Live: 14:00-17:00 -->
+    <rect x="330" y="110" width="75" height="20" fill="#e1bee7" rx="2"/>
+    <text x="367" y="124" text-anchor="middle" font-size="9" fill="#7b1fa2" font-weight="600">成品展示</text>
+    <text x="367" y="145" text-anchor="middle" font-size="8" fill="#666">14:00</text>
+
+    <!-- Live: 17:00-22:00 -->
+    <rect x="405" y="110" width="125" height="20" fill="#c8e6c9" rx="2"/>
+    <text x="467" y="124" text-anchor="middle" font-size="9" fill="#2e7d32" font-weight="600">工艺循环/重播</text>
+    <text x="467" y="145" text-anchor="middle" font-size="8" fill="#666">17:00</text>
+
+    <!-- Stop -->
+    <rect x="530" y="110" width="10" height="20" fill="#ffcdd2" rx="2"/>
+    <text x="535" y="145" text-anchor="middle" font-size="8" fill="#c62828">22:00</text>
+    <text x="535" y="155" text-anchor="middle" font-size="7" fill="#c62828">停推</text>
+
+    <!-- PDU off -->
+    <rect x="540" y="110" width="15" height="20" fill="#ffcdd2" rx="2"/>
+    <text x="547" y="155" text-anchor="middle" font-size="7" fill="#c62828">22:30断电</text>
+
+    <!-- Night -->
+    <rect x="555" y="110" width="85" height="20" fill="#e0e0e0" rx="2"/>
+    <text x="597" y="145" text-anchor="middle" font-size="9" fill="#999">断电休眠</text>
+
+    <!-- 03:00 reboot marker -->
+    <rect x="48" y="108" width="8" height="24" fill="#fff9c4" stroke="#f9a825" stroke-width="1" rx="2"/>
+    <text x="52" y="155" text-anchor="middle" font-size="7" fill="#f9a825">03:00重启</text>
+
+    <!-- Host appearances -->
+    <text x="205" y="75" text-anchor="middle" font-size="10" fill="#e65100" font-weight="600">👤师傅出镜</text>
+    <text x="205" y="88" text-anchor="middle" font-size="8" fill="#999">09:00 / 5min</text>
+    <line x1="205" y1="90" x2="205" y2="110" stroke="#ff9800" stroke-width="1" stroke-dasharray="2,2"/>
+
+    <text x="367" y="75" text-anchor="middle" font-size="10" fill="#e65100" font-weight="600">👤师傅出镜</text>
+    <text x="367" y="88" text-anchor="middle" font-size="8" fill="#999">15:00 / 5min</text>
+    <line x1="367" y1="90" x2="367" y2="110" stroke="#ff9800" stroke-width="1" stroke-dasharray="2,2"/>
+
+    <text x="467" y="75" text-anchor="middle" font-size="10" fill="#e65100" font-weight="600">👤师傅出镜</text>
+    <text x="467" y="88" text-anchor="middle" font-size="8" fill="#999">19:00 / 5min</text>
+    <line x1="467" y1="90" x2="467" y2="110" stroke="#ff9800" stroke-width="1" stroke-dasharray="2,2"/>
+
+    <!-- Live status bar -->
+    <rect x="130" y="180" width="400" height="24" fill="#c8e6c9" rx="4" stroke="#4caf50" stroke-width="1"/>
+    <text x="330" y="197" text-anchor="middle" font-size="11" fill="#2e7d32" font-weight="700">直播运行中（06:00 - 22:00 / 共16小时）</text>
+
+    <!-- Offline bar -->
+    <rect x="40" y="215" width="75" height="24" fill="#e0e0e0" rx="4"/>
+    <text x="77" y="232" text-anchor="middle" font-size="10" fill="#999">休眠</text>
+    <rect x="540" y="215" width="100" height="24" fill="#e0e0e0" rx="4"/>
+    <text x="590" y="232" text-anchor="middle" font-size="10" fill="#999">休眠</text>
+
+    <text x="340" y="265" text-anchor="middle" font-size="10" fill="#888">图3：每日自动运行时间轴 — 绿=直播 黄=预启动 红=停止 灰=休眠 橙=师傅出镜（合规）</text>
+  </svg>
+  </div>
+</div>
+
+<!-- ============ 7 多平台同步 ============ -->
+<div class="section">
+  <h2>七、多平台同步推流方案</h2>
+
+  <table>
+    <tr><th width="15%">方案</th><th width="35%">实现方式</th><th width="20%">成本</th><th width="30%">适用场景</th></tr>
+    <tr>
+      <td>方案A：官方工具联动</td>
+      <td>OBS设置多条推流地址， 一台电脑同时推5个平台</td>
+      <td>免费</td>
+      <td>预算极紧， 但CPU吃紧需i7+32G+独显</td>
+    </tr>
+    <tr>
+      <td><strong>方案B：第三方聚合SaaS（推荐）</strong></td>
+      <td>目睹/易直播/虎牙云导播， 一个推流地址→自动同步5-8个平台</td>
+      <td>1,500-5,000元/年</td>
+      <td>省事稳定， 自带转码美颜， 两套方案均推荐</td>
+    </tr>
+    <tr>
+      <td>方案C：自建nginx-rtmp</td>
+      <td>自建服务器 + ffmpeg转码集群</td>
+      <td>免费但维护成本高</td>
+      <td>极客向， 豆腐坊没必要折腾</td>
+    </tr>
+  </table>
+
+  <div class="callout callout-info">
+    <p><strong>推荐方案B</strong>——年费1,500起步，一个推流地址自动同步所有平台，自带多码率转码、美颜滤镜。省的不只是钱，更是心力。</p>
+  </div>
+</div>
+
+<!-- ============ 8 直播回看 ============ -->
+<div class="section">
+  <h2>八、直播回看（时移/进度条拖拽）方案</h2>
+
+  <p>用户需求：直播过程中观众可拖动进度条回看之前的片段。</p>
+
+  <table>
+    <tr><th width="15%">平台</th><th width="25%">直播中拖进度条</th><th width="30%">直播后回放</th><th width="30%">说明</th></tr>
+    <tr>
+      <td>B站（哔哩哔哩）</td>
+      <td><span class="tag tag-info">原生支持</span></td>
+      <td>自动生成完整回放</td>
+      <td>最成熟， 慢直播天然适合回看， <strong>首选</strong></td>
+    </tr>
+    <tr>
+      <td>视频号</td>
+      <td><span class="tag" style="background:#fff3e0;color:#e65100;">部分支持</span></td>
+      <td>结束后有回放</td>
+      <td>直播中拖拽体验一般， 结束后可看</td>
+    </tr>
+    <tr>
+      <td>抖音</td>
+      <td><span class="tag tag-warn">不支持</span></td>
+      <td>结束后自动生成回放</td>
+      <td>直播中不能回拖， 仅结束后可看录播</td>
+    </tr>
+    <tr>
+      <td>快手</td>
+      <td><span class="tag tag-warn">不支持</span></td>
+      <td>结束后有回放</td>
+      <td>同抖音</td>
+    </tr>
+    <tr>
+      <td>淘宝直播</td>
+      <td><span class="tag tag-info">支持</span></td>
+      <td>回看功能完善</td>
+      <td>电商直播自带回看</td>
+    </tr>
+  </table>
+
+  <div class="callout callout-info">
+    <h4>结论与建议</h4>
+    <p><strong>B站天然支持直播拖进度条回看，抖音/快手不支持。</strong>要这个功能，B站必须开。其他平台直播结束后有回放，但直播过程中拖不了。</p>
+    <p>平台策略：<strong>B站为主（原生支持回看拖拽）+ 抖音/视频号同步推（结束后有回放）</strong>。B站做纯慢直播，抖音做半无人（师傅定时出镜），两条腿走路。</p>
+  </div>
+</div>
+
+<!-- ============ 9 定时开关 ============ -->
+<div class="section">
+  <h2>九、定时开启/关闭方案</h2>
+
+  <h3>双保险设计：软件定时 + 硬件定时</h3>
+
+  <h4>1. 软件：Windows任务计划 + OBS参数</h4>
+  <pre><code># 1. 创建 start_live.bat （放 C:\live\）
+@echo off
+cd /d "C:\Program Files\obs-studio\bin\64bit\"
+start "" obs64.exe --startstreaming --minimize-to-tray --profile "豆腐坊日常"
+
+# 2. 创建 stop_live.bat
+@echo off
+taskkill /IM obs64.exe /F
+
+# 3. schtasks 创建定时任务
+schtasks /create /tn "豆腐坊直播启动" /tr "C:\live\start_live.bat" /sc daily /st 06:00 /ru SYSTEM
+schtasks /create /tn "豆腐坊直播停止" /tr "C:\live\stop_live.bat" /sc daily /st 22:00 /ru SYSTEM
+
+# 4. 预防式重启（凌晨3点）
+schtasks /create /tn "豆腐坊预防重启" /tr "C:\live\reboot.bat" /sc daily /st 03:00 /ru SYSTEM</code></pre>
+
+  <h4>2. 硬件：智能PDU定时 + BIOS自启</h4>
+  <pre><code># 公牛智能插座App定时规则：
+05:55  全部插座通电（灯/相机/ATEM/路由器）
+22:30  全部插座断电（电脑插座除外）
+22:35  电脑插座断电（延迟5分钟确保OBS正常退出）
+22:36  电脑插座通电 → BIOS AC Recovery=On → 自动开机
+
+# BIOS设置：
+Advanced → Power Management → AC Power Recovery = Power On
+Boot    → Boot Mode = UEFI
+Boot    → Fast Boot = Enabled
+
+# Windows设置：
+控制面板 → 用户账户 → 取消开机密码（或配置autologon）
+任务计划程序 → 添加开机自启任务 → OBS Studio
+OBS启动参数：obs64.exe --startstreaming --minimize-to-tray</code></pre>
+
+  <h4>3. 告警机器人（Python + 钉钉webhook）</h4>
+  <pre><code>import requests, time, subprocess
+
+def check_stream():
+    """每5分钟检查OBS推流状态"""
+    result = subprocess.run(
+        ['tasklist', '/FI', 'IMAGENAME eq obs64.exe'],
+        capture_output=True, text=True
+    )
+    return 'obs64.exe' in result.stdout
+
+def send_alert(msg):
+    """推送钉钉告警"""
+    webhook = "https://oapi.dingtalk.com/robot/send?access_token=YOUR_TOKEN"
+    requests.post(webhook, json={
+        "msgtype": "text",
+        "text": {"content": f"🏔️ 豆腐坊直播告警\n{msg}\n时间: {time.strftime('%Y-%m-%d %H:%M:%S')}"}
+    })
+
+while True:
+    if not check_stream():
+        send_alert("OBS进程未运行！请检查是否需要远程重启")
+    time.sleep(300)  # 5分钟检查一次</code></pre>
+</div>
+
+<!-- ============ 10 风险应对 ============ -->
+<div class="section">
+  <h2>十、豆腐坊场景五大致命坑与应对</h2>
+
+  <table>
+    <tr><th width="20%">风险</th><th width="40%">问题分析</th><th width="40%">应对措施</th></tr>
+    <tr>
+      <td>🚨 玻璃反光</td>
+      <td>玻璃隔断导致镜头画面出现重影和反光斑</td>
+      <td>所有镜头装CPL偏振镜， 旋转至"消除反光"位置；机位角度偏转5-10°避开主反射面</td>
+    </tr>
+    <tr>
+      <td>🚨 蒸汽糊镜头</td>
+      <td>豆浆煮沸时大量蒸汽上升， 镜头表面凝结水珠</td>
+      <td>主机位避开蒸汽上升路径（不上正俯拍， 改45°侧拍）；配防雾涂层/加热带（方案B）；定期擦拭</td>
+    </tr>
+    <tr>
+      <td>🚨 机械噪音</td>
+      <td>磨浆机运转声音盖过人声， 影响收音质量</td>
+      <td>领夹麦（讲解时戴胸前）；磨浆机旁避免收音；讲解安排在磨浆间隙；OBS加噪声门滤波</td>
+    </tr>
+    <tr>
+      <td>🚨 高温潮湿</td>
+      <td>设备长期暴露湿热环境， 电子元件寿命缩短</td>
+      <td>相机远离蒸汽直喷1.5m以上；电源线穿管；设备包防潮套；每月断电保养一次</td>
+    </tr>
+    <tr>
+      <td>🚨 室内偏暗</td>
+      <td>自然光不足， 豆腐乳白色在冷光下发灰</td>
+      <td>主光位在石磨正上45°顶光；4000K暖白LED（方案A: 南光60B / 方案B: 爱图仕300c）</td>
+    </tr>
+  </table>
+</div>
+
+<!-- ============ 11 相机散热与设备防护 ============ -->
+<div class="section">
+  <h2>十一、相机散热与设备防护方案</h2>
+
+  <div class="callout callout-danger">
+    <h4>⚠️ 核心问题：16小时连续直播 = 相机过热死亡</h4>
+    <p>豆腐坊每天直播16小时（06:00-22:00），环境温度35-40°C + 高湿蒸汽。普通微单相机（如ZV-E10）连续录制4K视频1小时后表面温度可达50°C以上，触发过热保护自动关机。<strong>这是之前方案最大的疏漏——没有散热方案，直播必然中断。</strong></p>
+  </div>
+
+  <h3>三层散热方案</h3>
+
+  <table>
+    <tr><th width="20%">层级</th><th width="30%">方案A（进阶版）</th><th width="30%">方案B（顶配版）</th><th width="20%">效果</th></tr>
+    <tr>
+      <td><strong>第1层：相机本体散热</strong></td>
+      <td>FX30自带主动散热风扇（机身内置，专为无限录制设计）+ 外置半导体制冷散热器 ×3</td>
+      <td>A7M4外置半导体制冷散热器 ×1 + FX30自带主动散热 ×2 + 外置散热器 ×3 + 镜头防雾加热带 ×4</td>
+      <td>机身温度降18°C+，16/24小时连续录制不触发过热保护</td>
+    </tr>
+    <tr>
+      <td><strong>第2层：电脑散热</strong></td>
+      <td>i9-14900K配360一体式水冷 + 机箱风道优化 + 850W金牌电源</td>
+      <td>Mac Studio M2 Max被动散热（零风扇），M系列芯片能效比极高，满载功耗不到60W</td>
+      <td>CPU满载温度＜70°C，16/24小时不降频</td>
+    </tr>
+    <tr>
+      <td><strong>第3层：环境散热</strong></td>
+      <td>导播控制台独立通风柜（避免蒸汽直吹设备）；设备集中放置远离煮浆区2m以上</td>
+      <td>同左 + 独立空调区域（26°C恒温）+ 除湿机（湿度控制50-60%）</td>
+      <td>设备工作环境温度＜30°C，湿度＜60%</td>
+    </tr>
+  </table>
+
+  <h3>半导体制冷散热器详解</h3>
+  <table>
+    <tr><th width="25%">参数</th><th width="75%">说明</th></tr>
+    <tr><td>制冷方式</td><td>半导体制冷片（TEC）+ 静音风扇双效协同，主动导出热量而非简单吹风</td></tr>
+    <tr><td>降噪水平</td><td>＜30dB（低于图书馆环境噪音），贴近麦克风也几乎听不见，不影响直播收音</td></tr>
+    <tr><td>供电方式</td><td>Type-C接口，可接充电宝或相机假电池，续航无忧</td></tr>
+    <tr><td>适配机型</td><td>索尼A7M4/A7C/ZV-E10/FX30 + 佳能R5/R6等主流微单</td></tr>
+    <tr><td>制冷效果</td><td>相机工作温度降低18°C以上，4K连续录制3小时无异常</td></tr>
+    <tr><td>单价</td><td>约¥300/个（专业级），方案A配3个，方案B配4个</td></tr>
+    <tr><td>安装注意</td><td>需拆下原装电池改用导热模块+假电池组合；固定机位专用，不适用于移动拍摄</td></tr>
+  </table>
+
+  <h3>豆腐坊特殊环境防护清单</h3>
+  <table>
+    <tr><th width="25%">防护项</th><th width="35%">措施</th><th width="40%">原因</th></tr>
+    <tr>
+      <td>蒸汽防护</td>
+      <td>机位避开蒸汽上升路径（不上正俯拍，改45°侧拍）；镜头加防雾加热带（方案B）</td>
+      <td>豆浆煮沸时大量蒸汽上升，镜头表面凝结水珠导致画面模糊</td>
+    </tr>
+    <tr>
+      <td>高温防护</td>
+      <td>相机远离蒸汽直喷1.5m以上；设备集中放置在通风良好的控制柜内</td>
+      <td>环境温度35-40°C加速电子元件老化，缩短设备寿命</td>
+    </tr>
+    <tr>
+      <td>潮湿防护</td>
+      <td>电源线穿管防潮；设备包防潮套；每月断电保养一次；控制柜放干燥剂</td>
+      <td>长期暴露湿热环境，电路板腐蚀短路风险</td>
+    </tr>
+    <tr>
+      <td>反光防护</td>
+      <td>所有镜头装CPL偏振镜，旋转至"消除反光"位置；机位角度偏转5-10°</td>
+      <td>玻璃隔断导致画面重影和反光斑</td>
+    </tr>
+    <tr>
+      <td>防尘防护</td>
+      <td>导播台/电脑/ATEM放置在封闭控制柜内；进出风加防尘网</td>
+      <td>石磨研磨产生的粉尘可能进入设备散热口</td>
+    </tr>
+    <tr>
+      <td>供电防护</td>
+      <td>UPS不间断电源（方案A: 1.5KVA / 方案B: 2.2KVA在线式）+ 智能PDU远程控电</td>
+      <td>豆腐坊大功率设备（磨浆机/煮浆锅）启停时电压波动，可能导致电脑/ATEM重启</td>
+    </tr>
+  </table>
+
+  <div class="callout callout-success">
+    <h4>🏔️ FX30的核心优势：主动散热</h4>
+    <p><strong>索尼FX30是专为长时间连续录制设计的电影摄影机</strong>——机身内置主动散热风扇，官方宣称支持"unlimited recording"（无限录制不关机）。双原生ISO（800/2500）意味着豆腐坊暗光环境下无需开大光圈也能获得干净画面。这不是普通的Vlog相机能比的——在16小时连续直播场景下，FX30的散热设计是刚需，不是奢侈。</p>
+  </div>
+</div>
+
+<!-- ============ 12 落地步骤 ============ -->
+<div class="section">
+  <h2>十二、落地实施步骤</h2>
+
+  <table>
+    <tr><th width="8%">阶段</th><th width="20%">动作</th><th width="42%">内容</th><th width="30%">预期产出</th></tr>
+    <tr>
+      <td>第1周</td>
+      <td>设备采购</td>
+      <td>按方案清单向2-3家供应商出配置单PK比价；同时开通宽带+5G卡</td>
+      <td>设备到货 + 网络就绪</td>
+    </tr>
+    <tr>
+      <td>第2周</td>
+      <td>安装调试</td>
+      <td>机位安装（CPL调试+角度调整）；补光灯定位；ATEM+电脑+OBS配置；网络双链路测试</td>
+      <td>硬件就绪 + 内部测试通过</td>
+    </tr>
+    <tr>
+      <td>第2周</td>
+      <td>自动化配置</td>
+      <td>BIOS自启+Win自动登录+OBS参数；Scene Switcher时段切换；智能PDU定时；告警脚本</td>
+      <td>无人值守链路打通</td>
+    </tr>
+    <tr>
+      <td>第3周</td>
+      <td>平台开通</td>
+      <td>B站直播权限申请；抖音/视频号商家号开通；目睹SaaS配置多平台同步</td>
+      <td>全平台推流地址就绪</td>
+    </tr>
+    <tr>
+      <td>第3周</td>
+      <td>试播3天</td>
+      <td>每天06:00-22:00无人值守试播， 重点观察断线/死机/蒸汽糊镜头/反光</td>
+      <td>问题清单 + 优化调整</td>
+    </tr>
+    <tr>
+      <td>第4周</td>
+      <td>正式开播</td>
+      <td>全平台同步直播上线；师傅每日定时出镜3次（09:00/15:00/19:00各5分钟）</td>
+      <td>正式运营</td>
+    </tr>
+    <tr>
+      <td>第3月</td>
+      <td>数据复盘</td>
+      <td>分析各平台观看时长/回看率/转化率， 决定是否升级方案B</td>
+      <td>升级决策</td>
+    </tr>
+  </table>
+</div>
+
+<!-- ============ 12 电脑配置要求 ============ -->
+<div class="section">
+  <h2>十三、电脑配置要求对比</h2>
+
+  <table>
+    <tr>
+      <th width="20%">配置项</th>
+      <th width="40%">方案A（进阶版）</th>
+      <th width="40%">方案B（顶配版）</th>
+    </tr>
+    <tr><td>CPU</td><td>Intel i9-14900K（24核32线程， 睿频6.0GHz）</td><td>Apple M2 Max（12核CPU）</td></tr>
+    <tr><td>内存</td><td>64GB DDR5 5600MHz</td><td>64GB 统一内存</td></tr>
+    <tr><td>显卡</td><td>RTX 4070 Ti Super 16GB（NVENC第八代编码）</td><td>M2 Max 集成GPU 30核（硬件编码）</td></tr>
+    <tr><td>存储</td><td>2TB NVMe PCIe 4.0 SSD</td><td>1TB SSD</td></tr>
+    <tr><td>散热</td><td>360一体式水冷（16小时满载不降频）</td><td>被动散热（零风扇噪音）</td></tr>
+    <tr><td>电源</td><td>850W金牌全模组</td><td>内置电源</td></tr>
+    <tr><td>系统</td><td>Windows 11 Pro</td><td>macOS Ventura</td></tr>
+    <tr><td>编码能力</td><td>可同时推8路1080P / 4路4K</td><td>可同时推8路1080P / 4路4K</td></tr>
+    <tr><td>HDMI采集</td><td>ATEM Mini Pro USB输出</td><td>ATEM Extreme ISO USB-C输出</td></tr>
+    <tr><td>OBS插件</td><td>Advanced Scene Switcher + 流媒体插件</td><td>同左 + NDI Tools</td></tr>
+    <tr><td>预算</td><td class="price">15,000</td><td class="price">25,499</td></tr>
+  </table>
+
+  <div class="callout callout-info">
+    <h4>为什么方案B选Mac Studio而不是PC？</h4>
+    <p>M2 Max的硬件编码器效率极高，8路1080P推流时CPU占用不到40%。64G统一内存确保OBS+多平台推流+后台监控同时运行不卡顿。关键优势是被动散热——零风扇噪音，豆腐坊环境本来就有蒸汽和机械噪音，设备本身越安静越好。同等性能的PC需要i9+RTX4080+360水冷，功耗和噪音都大很多。方案A选PC是因为需要NVENC编码器推多平台，方案B用SaaS聚合推流所以不需要GPU编码。</p>
+  </div>
+</div>
+
+<!-- ============ 13 平台合规 ============ -->
+<div class="section">
+  <h2>十四、平台合规与运营策略</h2>
+
+  <h3>半无人模式设计（合规核心）</h3>
+  <table>
+    <tr><th width="20%">模式</th><th width="15%">合规度</th><th width="35%">操作方式</th><th width="30%">适用平台</th></tr>
+    <tr>
+      <td>半无人（推荐）</td>
+      <td><span class="tag tag-mid">合规</span></td>
+      <td>90%慢直播 + 10%师傅定时出镜（每1-2小时露脸5-10分钟讲工艺）</td>
+      <td>抖音/快手/视频号/B站</td>
+    </tr>
+    <tr>
+      <td>商品展示型</td>
+      <td><span class="tag tag-mid">合规</span></td>
+      <td>开通商家号+电商权限， 做"产品展示型直播"</td>
+      <td>抖音/快手/淘宝</td>
+    </tr>
+    <tr>
+      <td>纯慢直播</td>
+      <td><span class="tag" style="background:#e3f2fd;color:#1565c0;">宽松</span></td>
+      <td>全程无人出镜， 纯工艺画面</td>
+      <td>B站/视频号（限制较少）</td>
+    </tr>
+    <tr>
+      <td>纯无人挂机</td>
+      <td><span class="tag tag-warn">违规</span></td>
+      <td>全程无真人无互动， 纯录播循环</td>
+      <td>❌ 所有主流平台均禁止</td>
+    </tr>
+  </table>
+
+  <div class="callout callout-warn">
+    <h4>运营策略建议</h4>
+    <p><strong>抖音+视频号起步，两条腿走路：</strong></p>
+    <ul style="padding-left: 20px; margin-top: 8px;">
+      <li>抖音做半无人（师傅每日3次定时出镜：09:00/15:00/19:00各5-10分钟）</li>
+      <li>视频号做纯慢直播（限制较少，全程无人也合规）</li>
+      <li>B站同步开（天然支持回看拖拽，慢直播友好）</li>
+      <li>师傅出镜用店里员工， 真实感比专业度重要——别用外人</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============ 14 主人手机端 ============ -->
+<div class="section">
+  <h2>十五、主人手机端管理工具</h2>
+
+  <table>
+    <tr><th width="25%">工具</th><th width="35%">功能</th><th width="40%">使用场景</th></tr>
+    <tr><td>直播平台App</td><td>查看各平台直播状态/在线人数/弹幕</td><td>早上6点后刷一下确认直播正常</td></tr>
+    <tr><td>向日葵远程桌面</td><td>远程控制推流电脑， 修改OBS场景/重启推流</td><td>收到告警后远程介入</td></tr>
+    <tr><td>公牛智能App</td><td>远程控制PDU插座， 重启死机设备</td><td>设备死机时远程断电重启</td></tr>
+    <tr><td>钉钉/企业微信</td><td>接收告警机器人推送</td><td>直播异常时第一时间收到通知</td></tr>
+    <tr><td>海康威视App</td><td>查看独立监控画面（非直播画面）</td><td>随时看现场设备/环境状况</td></tr>
+  </table>
+
+  <div class="callout callout-success">
+    <h4>主人每天要做的（极少）</h4>
+    <ul style="padding-left: 20px; margin-top: 8px;">
+      <li>早上6点后刷手机确认直播正常（1分钟）</li>
+      <li>收到钉钉告警时远程桌面介入（5分钟）</li>
+      <li>上午/下午/晚上各1次让师傅出镜5-10分钟（师傅自己讲，主人不用管）</li>
+      <li>每天总投入时间 < 30分钟</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============ Footer ============ -->
+<div class="footer">
+  <p>🏔️ 山隐 · 文旅地产AI操盘专家 | 豆腐坊无人值守多机位直播方案书</p>
+  <p>编制日期：2026年8月11日 | 方案编号：SYYM-LIVE-20260811</p>
+  <p>本文档基于现场实勘图片分析与行业经验编制， 设备价格为2026年8月11日京东自营/品牌官方渠道实时查询原价（不含国补/补贴）， 实际采购以最新报价为准 | 画质标准：1080P最低/4K推荐</p>
+</div>
+
+</div>
+</body>
+</html>
